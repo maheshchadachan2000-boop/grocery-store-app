@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FreshBasket — Online Grocery Store</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#" class="logo" aria-label="FreshBasket Home">
+        <span class="logo-icon">🛒</span>
+        <div>
+          <span class="logo-text">Fresh<span>Basket</span></span>
+          <small class="logo-tagline">Express Grocery Delivery</small>
+        </div>
+      </a>
+
+      <div class="search-box">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="Search apples, milk, snacks, vegetables..."
+          aria-label="Search grocery products"
+        />
+        <button id="clearSearchBtn" class="clear-search hidden" aria-label="Clear search">✕</button>
+      </div>
+
+      <button id="openCartBtn" class="cart-btn" aria-label="Open shopping cart">
+        <span class="cart-btn-icon">🛍️</span>
+        <span class="cart-btn-info">
+          <span id="headerCartCount">0 items</span>
+          <strong id="headerCartTotal">₹0</strong>
+        </span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-content">
+        <span class="hero-badge">⚡ Freshness Guaranteed • Free Delivery over ₹499</span>
+        <h1>Farm-Fresh Groceries Delivered to Your Doorstep</h1>
+        <p>
+          Shop handpicked fruits, crisp vegetables, farm dairy, freshly baked bread,
+          and everyday pantry essentials at great prices.
+        </p>
+        <div class="hero-actions">
+          <a href="#catalog" class="btn btn-primary">Shop Groceries ↓</a>
+          <span class="hero-note">Demo Mode • Runs 100% in your browser</span>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="hero-card">
+          <span>🥦</span><span>🍎</span><span>🥛</span>
+          <span>🍞</span><span>🧀</span><span>🍫</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Catalog -->
+  <main id="catalog" class="container main-section">
+    <!-- Category & Sort Controls -->
+    <div class="controls-bar">
+      <div id="categoryFilters" class="category-pills" role="tablist" aria-label="Product categories">
+        <!-- Populated by JavaScript -->
+      </div>
+
+      <div class="sort-wrapper">
+        <label for="sortSelect">Sort by:</label>
+        <select id="sortSelect">
+          <option value="featured">Featured</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="name-asc">Name: A to Z</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Results Summary -->
+    <div class="results-meta">
+      <h2 id="catalogHeading">All Groceries</h2>
+      <span id="resultsCount" class="results-count">0 products</span>
+    </div>
+
+    <!-- Product Grid -->
+    <section id="productGrid" class="product-grid" aria-live="polite">
+      <!-- Populated by JavaScript -->
+    </section>
+
+    <!-- Empty Search State -->
+    <div id="emptyState" class="empty-state hidden">
+      <div class="empty-emoji">🔍</div>
+      <h3>No matching groceries found</h3>
+      <p>Try searching for something else or reset your category filter.</p>
+      <button id="resetFiltersBtn" class="btn btn-secondary">Show All Products</button>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p><strong>FreshBasket</strong> — Online Grocery Store Demo (HTML, CSS &amp; JavaScript)</p>
+      <p class="footer-note">Note: This is a browser-only demo. Orders and payments are simulated.</p>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer Overlay -->
+  <div id="cartOverlay" class="overlay hidden" aria-hidden="true"></div>
+
+  <!-- Slide-Out Cart Drawer -->
+  <aside id="cartDrawer" class="cart-drawer" aria-label="Shopping Cart" aria-hidden="true">
+    <div class="drawer-header">
+      <h2>🛒 Your Cart (<span id="drawerItemCount">0</span>)</h2>
+      <button id="closeCartBtn" class="icon-btn" aria-label="Close cart">✕</button>
+    </div>
+
+    <!-- Free Delivery Progress -->
+    <div class="delivery-banner">
+      <p id="deliveryProgressText">Add items worth ₹499 for <strong>FREE delivery</strong></p>
+      <div class="progress-track">
+        <div id="deliveryProgressBar" class="progress-fill"></div>
+      </div>
+    </div>
+
+    <!-- Cart Items -->
+    <div id="cartItemsContainer" class="cart-items">
+      <!-- Populated by JavaScript -->
+    </div>
+
+    <!-- Cart Summary Footer -->
+    <div id="cartFooter" class="drawer-footer hidden">
+      <div class="summary-rows">
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span id="cartSubtotal">₹0</span>
+        </div>
+        <div class="summary-row">
+          <span>Delivery Fee</span>
+          <span id="cartDelivery">₹40</span>
+        </div>
+        <div class="summary-row total-row">
+          <span>Total</span>
+          <span id="cartTotal">₹0</span>
+        </div>
+      </div>
+
+      <div class="drawer-actions">
+        <button id="clearCartBtn" class="btn btn-outline">Clear</button>
+        <button id="checkoutBtn" class="btn btn-primary btn-full">Proceed to Checkout →</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Checkout Modal -->
+  <div id="checkoutModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="checkoutTitle">Checkout (Demo)</h2>
+        <button id="closeCheckoutBtn" class="icon-btn" aria-label="Close checkout">✕</button>
+      </div>
+
+      <!-- Checkout Form View -->
+      <div id="checkoutFormView" class="checkout-layout">
+        <form id="checkoutForm" class="checkout-form" novalidate>
+          <div class="demo-alert">
+            ℹ️ <strong>Demo Notice:</strong> No real payment or order dispatch takes place.
+          </div>
+
+          <h3>Customer &amp; Delivery Details</h3>
+
+          <div class="form-group">
+            <label for="custName">Full Name *</label>
+            <input type="text" id="custName" required placeholder="e.g. Aarav Sharma" />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="custPhone">Phone Number *</label>
+              <input type="tel" id="custPhone" required placeholder="e.g. 9876543210" />
+            </div>
+            <div class="form-group">
+              <label for="custEmail">Email Address *</label>
+              <input type="email" id="custEmail" required placeholder="you@example.com" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="custAddress">Street Address &amp; Landmark *</label>
+            <textarea id="custAddress" rows="2" required placeholder="House/Flat No., Building, Street..."></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="custCity">City *</label>
+              <input type="text" id="custCity" required placeholder="e.g. Bengaluru" />
+            </div>
+            <div class="form-group">
+              <label for="custPin">PIN / Postal Code *</label>
+              <input type="text" id="custPin" required placeholder="e.g. 560001" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Payment Method (Demo)</label>
+            <div class="payment-options">
+              <label class="payment-option">
+                <input type="radio" name="paymentMethod" value="Cash on Delivery" checked />
+                <span>💵 Cash on Delivery</span>
+              </label>
+              <label class="payment-option">
+                <input type="radio" name="paymentMethod" value="UPI (Demo)" />
+                <span>📱 UPI (Demo)</span>
+              </label>
+              <label class="payment-option">
+                <input type="radio" name="paymentMethod" value="Credit/Debit Card (Demo)" />
+                <span>💳 Card (Demo)</span>
+              </label>
+            </div>
+          </div>
+
+          <p id="formError" class="form-error hidden"></p>
+
+          <button type="submit" class="btn btn-primary btn-full btn-lg">
+            Place Demo Order
+          </button>
+        </form>
+
+        <!-- Order Summary Sidebar -->
+        <div class="checkout-summary">
+          <h3>Order Summary</h3>
+          <div id="checkoutItemsList" class="checkout-items">
+            <!-- Populated by JavaScript -->
+          </div>
+          <div class="summary-rows">
+            <div class="summary-row">
+              <span>Subtotal</span>
+              <span id="checkoutSubtotal">₹0</span>
+            </div>
+            <div class="summary-row">
+              <span>Delivery</span>
+              <span id="checkoutDelivery">₹0</span>
+            </div>
+            <div class="summary-row total-row">
+              <span>Grand Total</span>
+              <span id="checkoutTotal">₹0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Order Confirmation View -->
+      <div id="orderSuccessView" class="order-success hidden">
+        <div class="success-icon">✅</div>
+        <h2>Order Placed Successfully!</h2>
+        <p class="success-sub">Thank you for shopping with FreshBasket (Demo Mode).</p>
+        <div id="orderReceipt" class="order-receipt">
+          <!-- Populated by JavaScript -->
+        </div>
+        <button id="continueShoppingBtn" class="btn btn-primary btn-lg">Continue Shopping</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
